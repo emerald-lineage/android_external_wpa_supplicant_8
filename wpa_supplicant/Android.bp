@@ -1551,6 +1551,13 @@ wpa_supplicant_cc_binary {
     name: "wpa_supplicant",
     proprietary: true,
     relative_install_path: "hw",
+    // emerald (задача 77): путь /vendor/bin/hw/wpa_supplicant занимает стоковый MTK-бинарник из
+    // блобов (device/xiaomi/emerald/vendor-blobs/list.py). Стоковый init rc запускает его от root и
+    // рассчитывает, что он сам сбросит привилегии до wifi; AOSP-бинарник этого не делает и не может
+    // прочитать /data/vendor/wifi/wpa/wpa_supplicant.conf (wifi:wifi 660) — Wi-Fi не включался
+    // (отчёт B76). Правило установки пишется для каждого включённого модуля soong, поэтому без
+    // enabled: false kati встанет на дубле пути.
+    enabled: false,
     // vintf_fragments: wpa_supplicant only
     // vintf_fragments: ["aidl/android.hardware.wifi.supplicant.xml"],
     required: [

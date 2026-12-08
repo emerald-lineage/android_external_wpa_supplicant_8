@@ -74,6 +74,10 @@ vintf_fragment {
     name: "android.hardware.wifi.supplicant.xml",
     src: "android.hardware.wifi.supplicant.xml",
     soc_specific: true,
+    // emerald (задача 77): стоковый wpa_supplicant из блобов — AIDL V4, как и его штатный фрагмент
+    // из стока 305; путь занят блобом (vendor-blobs/list.py). Платформенный фрагмент объявляет V5
+    // и ставился только как required выключенного выше бинарника.
+    enabled: false,
 }
 
 soong_config_module_type {
